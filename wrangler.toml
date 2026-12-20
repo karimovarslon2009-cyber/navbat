@@ -1,0 +1,35 @@
+name = "navbat"
+main = "dist/worker.js"
+compatibility_date = "2026-06-01"
+
+# Internetga "npm run deploy" bilan chiqariladi (build/deploy.js).
+
+[build]
+command = "npm run build"
+watch_dir = ["worker", "public", "build"]
+
+[vars]
+BASE_DOMAIN = "uzbecoder.workers.dev"
+
+[triggers]
+crons = ["* * * * *"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "navbat"
+# Yevropadagi baza ("npx wrangler d1 create navbat --jurisdiction eu")
+database_id = "ee959885-e692-45d6-a731-a09144823367"
+migrations_dir = "migrations"
+
+# Klinika Worker'lari: fon vazifasi faqat boshqaruv panelida ishlaydi, bu yerda o'chirilgan
+[env.klinika.vars]
+BASE_DOMAIN = "uzbecoder.workers.dev"
+
+[env.klinika.triggers]
+crons = []
+
+[[env.klinika.d1_databases]]
+binding = "DB"
+database_name = "navbat"
+database_id = "ee959885-e692-45d6-a731-a09144823367"
+migrations_dir = "migrations"

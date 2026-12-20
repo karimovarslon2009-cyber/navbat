@@ -1,0 +1,25 @@
+{
+  "name": "navbat",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:web && npm run build:worker",
+    "build:web": "node build/bundle.js web",
+    "build:worker": "node build/bundle.js worker",
+    "setup": "node build/setup.js",
+    "migrate:local": "wrangler d1 migrations apply DB --local",
+    "migrate": "wrangler d1 migrations apply DB --remote",
+    "dev": "npm run setup && npm run migrate:local && wrangler dev --port 8787",
+    "test": "npm run build && node --test test/isolation.test.js",
+    "predeploy": "npm test",
+    "deploy": "node build/deploy.js"
+  },
+  "dependencies": {
+    "qrcode-generator": "^2.0.4"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261129.0-beta",
+    "wrangler": "4.170.0"
+  }
+}

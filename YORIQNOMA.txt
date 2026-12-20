@@ -1,0 +1,59 @@
+NAVBAT: ko'p klinikali navbat tizimi
+
+
+1. KOMPYUTERDA SINASH (hech narsa sotib olish shart emas)
+
+   Kerak: Node.js 22 yoki yangiroq (nodejs.org).
+
+   1) boshlash.bat faylini ikki marta bosing. Qora oynada parol chiqadi.
+   2) Brauzerda http://admin.localhost:8787 ochiladi. Parol bilan kiring.
+   3) "Klinika qo'shish" tugmasi orqali klinika yarating (masalan manzili: shifo).
+   4) Mijoz sahifasi:   http://shifo.localhost:8787
+      Xodimlar tepadagi "Operator" yoki "Egasi" bo'limiga PIN bilan kiradi.
+      Zaldagi televizor uchun "Ekran" bo'limini oching.
+   5) Vaqtga yozilish: Egasi > Filiallar > "Ish vaqti" da har filialning ish
+      soatini va bir mijozga necha daqiqa ketishini kiriting. Boshida 09:00-18:00,
+      har 30 daqiqa turadi. Dam olish kunlari ham shu yerda belgilanadi.
+   6) Egasi > Klinika > Xizmatlar: har xizmat oxiriga daqiqasini yozing, masalan
+      "Tish olish 30". Qisqa ishlar navbatda shunga qarab oldinroq chaqiriladi.
+
+   Qora oyna yopilsa tizim ham to'xtaydi. Telegram bot va telefondagi QR kod
+   faqat internetga chiqarilgandan keyin ishlaydi.
+
+
+2. INTERNETDAGI TIZIM
+
+   Tizim Cloudflare'ga chiqarilgan, baza Yevropada.
+
+   Sayt: https://navbat-bot.uzbecoder.workers.dev
+   Siz "Egasi" bo'limiga kirasiz (birinchi PIN: ega-pin.bat).
+   Har doktor uchun: "Filial qo'shish", keyin "Xodim qo'shish" (Operator, o'z filiali, alohida PIN).
+   Doktor "Operator" bo'limiga o'z PINi bilan kiradi va faqat o'z navbatini ko'radi.
+
+   Kod o'zgarsa qayta chiqarish: shu papkada cmd oching va yozing:
+         npm run deploy
+
+   MUHIM: .prod.vars faylini xavfsiz joyga nusxalang va hech kimga bermang.
+   APP_SECRET yo'qolsa hamma PIN va bot tokenlari ishlamay qoladi.
+
+
+3. TELEGRAM BOT
+
+   Har klinikaga alohida bot kerak: Telegramda @BotFather > /newbot.
+   Tokenni klinika egasi "Egasi" bo'limida kiritadi.
+
+   MUHIM: @Navbat_use_bot tokenini bu yerga kiritsangiz, u eski tizimdan uziladi.
+   Eski tizim hali ishlayotgan bo'lsa, avval yangi bot bilan sinang.
+
+   Token kiritilganda botda "Navbat olish" tugmasi o'zi paydo bo'ladi va mini-ilovani
+   ochadi. Bu faqat tizim internetga chiqarilgandan keyin ishlaydi.
+
+   Xodimga Telegram xabar kelishi uchun: Egasi > Xodimlar > "Ulash".
+
+
+4. KUNDALIK
+
+   Zaxira nusxa:  npx wrangler d1 export navbat --remote --output zaxira.sql
+   Kod o'zgarsa:  npm run deploy   (avval izolyatsiya testlari o'zi ishlaydi)
+   Egasi PINini unutmasligi uchun "Egasi" vazifasi bilan ikkinchi odam ham qo'shing:
+   super admin klinika ichidagi PINni almashtira olmaydi.
